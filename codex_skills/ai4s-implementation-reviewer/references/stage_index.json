@@ -1,0 +1,7 @@
+{
+  "stage1_basic_validation": "references/stages/stage1_basic_validation.review.md",
+  "stage2_real_dataset_validation": "references/stages/stage2_real_dataset_validation.review.md",
+  "stage3_systematic_tuning": "references/stages/stage3_systematic_tuning.review.md",
+  "stage4_research_exploration": "references/stages/stage4_research_exploration.review.md",
+  "stage5_component_ablation": "references/stages/stage5_component_ablation.review.md"
+}

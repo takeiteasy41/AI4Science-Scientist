@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI4S Artifact Contract"
+  short_description: "Canonical artifact rules for AI4S validation."
+  default_prompt: "Use this skill to check canonical artifacts, validator capture, and stage evidence boundaries."

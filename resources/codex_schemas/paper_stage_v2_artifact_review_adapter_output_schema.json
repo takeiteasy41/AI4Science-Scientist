@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "paper_stage_impl",
+    "adapter_seam",
+    "adapter_scope",
+    "adapter_execution_mode",
+    "decision_owner",
+    "compatibility_status",
+    "adapter_input_sha256",
+    "review_status",
+    "artifact_reviews"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_stage_v2_artifact_review_adapter_output_v1"
+    },
+    "paper_stage_impl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_seam": {
+      "type": "string",
+      "const": "artifact_preparation_internal_review_adapter"
+    },
+    "adapter_scope": {
+      "type": "string",
+      "const": "review_revision_advice_only"
+    },
+    "adapter_execution_mode": {
+      "type": "string",
+      "enum": [
+        "codex_skill_adapter_output",
+        "deterministic_transport_fallback"
+      ]
+    },
+    "decision_owner": {
+      "type": "string",
+      "const": "artifact_preparation_review_adapter"
+    },
+    "compatibility_status": {
+      "type": "string"
+    },
+    "adapter_input_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "revision_recommended",
+        "blocked"
+      ]
+    },
+    "artifact_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+        "artifact_id",
+        "review_status",
+        "affected_artifact_ids",
+        "source_evidence_ids",
+        "problems",
+        "revision_actions",
+        "label_compression_suggestions",
+        "table_vs_figure_recommendation",
+        "split_panel_or_appendix_suggestion"
+      ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "affected_artifact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "revision_recommended",
+              "blocked"
+            ]
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "revision_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "label_compression_suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "table_vs_figure_recommendation": {
+            "type": "string"
+          },
+          "split_panel_or_appendix_suggestion": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "route_name",
+    "status",
+    "summary",
+    "paper_plan_output_path",
+    "paper_plan"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_stage_v2_codex_planner_output_v1"
+    },
+    "route_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partial",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "paper_plan_output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paper_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storyline",
+        "section_order",
+        "section_objectives",
+        "claim_decisions",
+        "evidence_decisions",
+        "figure_requirements",
+        "appendix_stub_plan",
+        "main_vs_appendix_policy",
+        "claim_downgrade_rules",
+        "known_risks",
+        "blocked_items",
+        "blocker_classifications"
+      ],
+      "properties": {
+        "storyline": {
+          "type": "string"
+        },
+        "section_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "abstract",
+              "introduction",
+              "related_work",
+              "methodology",
+              "experiments",
+              "conclusion"
+            ]
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "section_objectives": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "section_id",
+              "objective"
+            ],
+            "properties": {
+              "section_id": {
+                "type": "string",
+                "enum": [
+                  "abstract",
+                  "introduction",
+                  "related_work",
+                  "methodology",
+                  "experiments",
+                  "conclusion"
+                ]
+              },
+              "objective": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "claim_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "section_id",
+              "disposition",
+              "rationale"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "section_id": {
+                "type": "string",
+                "enum": [
+                  "abstract",
+                  "introduction",
+                  "related_work",
+                  "methodology",
+                  "experiments",
+                  "conclusion",
+                  "appendix"
+                ]
+              },
+              "disposition": {
+                "type": "string",
+                "enum": [
+                  "main",
+                  "appendix",
+                  "defer",
+                  "exclude"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "evidence_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "section_id",
+            "usage",
+            "rationale"
+          ],
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1
+            },
+              "section_id": {
+                "type": "string",
+                "enum": [
+                  "abstract",
+                  "introduction",
+                  "related_work",
+                  "methodology",
+                  "experiments",
+                  "conclusion",
+                  "appendix"
+                ]
+              },
+              "usage": {
+                "type": "string",
+                "enum": [
+                  "main",
+                  "appendix",
+                  "support_only",
+                  "do_not_use"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "figure_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "section_id",
+              "required_figure_ids"
+            ],
+            "properties": {
+              "section_id": {
+                "type": "string",
+                "enum": [
+                  "abstract",
+                  "introduction",
+                  "related_work",
+                  "methodology",
+                  "experiments",
+                  "conclusion",
+                  "appendix"
+                ]
+              },
+              "required_figure_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "appendix_stub_plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "objective",
+            "claim_ids",
+            "evidence_ids",
+            "figure_ids",
+            "handoff_notes"
+          ],
+          "properties": {
+            "objective": {
+              "type": "string"
+            },
+            "claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "figure_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "handoff_notes": {
+              "type": "string"
+            }
+          }
+        },
+        "main_vs_appendix_policy": {
+          "type": "string"
+        },
+        "claim_downgrade_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocker_classifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "source_index",
+              "severity",
+              "category",
+              "blocks_stage",
+              "rationale"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "blocked_items",
+                  "known_risks",
+                  "claim_downgrade_rules"
+                ]
+              },
+              "source_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "hard_blocker",
+                  "claim_scope_risk",
+                  "downstream_scope_risk",
+                  "waivable_scope_risk",
+                  "known_risk"
+                ]
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "missing_primary_evidence",
+                  "missing_required_input",
+                  "claim_wording_boundary",
+                  "evidence_scope_boundary",
+                  "citation_source_scope",
+                  "artifact_scope_boundary",
+                  "appendix_scope_boundary",
+                  "page_or_schema_scope",
+                  "other"
+                ]
+              },
+              "blocks_stage": {
+                "type": "boolean"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

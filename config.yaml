@@ -1,0 +1,421 @@
+# User-adjustable runtime configuration.
+# Keep secrets in .env and reference them here by env var name.
+# Any omitted field falls back to the project's built-in defaults.
+
+ai4s_framework:
+  # A0 writes migration metadata only; legacy routing and all live contracts remain authoritative.
+  contract_mode: shadow
+
+models:
+  glm-5.2:
+    provider: zhipu
+    api_key_env: ZHIPU_API_KEY
+    base_url_env: ZHIPU_BASE_URL
+    model: glm-5.2
+  glm-5.1:
+    provider: zhipu
+    api_key_env: ZHIPU_API_KEY
+    base_url_env: ZHIPU_BASE_URL
+    model: glm-5.1
+  glm-5:
+    provider: zhipu
+    api_key_env: ZHIPU_API_KEY
+    base_url_env: ZHIPU_BASE_URL
+    model: glm-5
+  glm-4.6v:
+    provider: zhipu
+    api_key_env: ZHIPU_API_KEY
+    base_url_env: ZHIPU_BASE_URL
+    model: glm-4.6v
+  glm-5.2-ark:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: glm-5.2
+  kimi-k2.7-code:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: kimi-k2.7-code
+  kimi-k2.6:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: kimi-k2.6
+  minimax-m3:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: minimax-m3
+  deepseek-v4-pro:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: deepseek-v4-pro
+  doubao-seed-2.0-pro:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: doubao-seed-2.0-pro
+  doubao-seed-2.0-code:
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    base_url_env: ANTHROPIC_BASE_URL
+    model: doubao-seed-2.0-code
+  gpt-5.6-sol:
+    provider: openai
+    api_key_env: OPENAI_API_KEY_SOL
+    base_url_env: OPENAI_BASE_URL
+    model: gpt-5.6-sol
+    reasoning_effort: xhigh
+  gpt-5.6-terra:
+    provider: openai
+    api_key_env: OPENAI_API_KEY
+    base_url_env: OPENAI_BASE_URL
+    model: gpt-5.6-terra
+    reasoning_effort: xhigh
+  gpt-5.5:
+    provider: openai
+    api_key_env: OPENAI_API_KEY
+    base_url_env: OPENAI_BASE_URL
+    model: gpt-5.5
+    reasoning_effort: xhigh
+  gpt-5.4:
+    provider: openai
+    api_key_env: OPENAI_API_KEY
+    base_url_env: OPENAI_BASE_URL
+    model: gpt-5.4
+    reasoning_effort: xhigh
+  gpt-5.4-mini:
+    provider: openai
+    api_key_env: OPENAI_API_KEY
+    base_url_env: OPENAI_BASE_URL
+    model: gpt-5.4-mini
+    # reasoning_effort: mini
+  gpt-image-2:
+      provider: openai
+      api_key_env: OPENAI_IMAGE_API_KEY
+      base_url_env: OPENAI_IMAGE_BASE_URL
+      model: gpt-image-2
+      reasoning_effort: xhigh
+  gpt-image-2-vip:
+      provider: openai
+      api_key_env: OPENAI_IMAGE_API_KEY
+      base_url_env: OPENAI_IMAGE_BASE_URL
+      model: gpt-image-2-vip
+      reasoning_effort: xhigh
+
+
+app:
+  user_python_path: E:/miniconda3/envs/pytorch_py3.11.9/python.exe
+
+llm:
+  model_name: glm-5.2-ark
+  fast_model_name: glm-5.2-ark
+  tournament_judge_models:
+    - glm-5.2
+    - kimi-k2.6
+    - minimax-m3
+    - deepseek-v4-pro
+    - doubao-seed-2.0-pro
+    - gpt-5.6-terra
+  tournament_judge_max_retries: 3
+  tournament_judge_retry_delay: 2.0
+  temperature: 0.7
+  use_batch_mode: true
+  batch_size: 3
+  batch_timeout: 3.0
+  batch_request_timeout_floor: 30
+  batch_result_wait_timeout_floor: 30
+  request_timeout: 600
+  request_delay: 1.0
+  retry_base_delay: 0.6
+  retry_backoff_multiplier: 1.35
+  retry_jitter_max: 0.25
+  rate_limit_cooldown: 5.0
+
+experiment:
+  experiment_backend: codex
+  codex_shadow_mode: off
+  codex_fallback_backend: codex
+  codex_backend_enabled: true
+  legacy_backend_enabled: false
+  codex_cli_binary: codex
+  codex_docker_binary: docker
+  codex_docker_image: ai4s-codex-executor:latest
+  codex_mount_host_cli: false
+  codex_sandbox: workspace-write
+  codex_ask_for_approval: never
+  codex_exec_timeout_seconds: 1800
+  codex_docker_timeout_seconds: 3600
+  codex_docker_observable_mode: true
+  codex_docker_container_name_prefix: codex-observe
+  codex_execution_mode: live
+  use_llm_state_controller: true
+  use_llm_implementation_reviewer: true
+  implementation_review_max_rounds: 2
+  base_url: http://127.0.0.1:3000
+  llm_model: gpt-5.6-terra
+  v1_condenser_strategy: hybrid
+  v1_condenser_keep_first: 2
+  v1_condenser_recent_turns: 30
+  v1_condenser_max_size: 300
+  v1_condenser_max_observation_chars: 4000
+  v1_condenser_observation_tail_chars: 1000
+  dataset_policy: ai4s_datasets_then_hf_then_openml_then_uci
+  start_stage: stage1
+  gpu_mode: prefer
+  enforce_stage2_hypothesis_faithfulness: false
+  paper_entry_policy: stage5_only
+  # paper_gate_mode: strict
+  paper_gate_mode: loose
+  cleanup_sandbox: true
+  delete_superseded_sandbox: true
+  request_timeout: 120
+  poll_interval: 2.0
+  max_rounds: 500
+  event_limit: 100
+  auto_start: true
+  startup_timeout: 120
+  start_task_retry_attempts: 1
+  start_error_recovery_attempts: 1
+
+literature_search:
+  min_papers: 50
+  max_papers: 100
+  batch_size: 10
+  fallback_papers: 5
+  use_parallel_search: true
+  max_parallel_workers: 3
+  parallel_delay: 1.5
+  use_hybrid_search: true
+  bm25_weight: 0.4
+  dense_weight: 0.4
+  citation_weight: 0.2
+  arxiv_enabled: true
+  arxiv_serial_mode: true
+  arxiv_min_interval: 6.0
+  arxiv_rate_limit_cooldown: 10.0
+  arxiv_max_results_per_query: 10
+
+hypothesis:
+  use_parallel_eval: true
+  use_batch_validation: true
+  batch_validation_single_fallback: true
+  max_parallel_workers: 3
+  candidate_count: 3
+  ideation_loop_enabled: true
+  ideation_slot_attempt_budgets: [1, 1, 1]
+  ideation_overflow_attempts: 6
+  ideation_preaccept_quality_gate_enabled: true
+  ideation_preaccept_min_feasibility: 6.5
+  ideation_preaccept_min_claim_clarity: 6.5
+  ideation_preaccept_min_measurability: 0.0
+  ideation_preaccept_repair_rounds: 1
+  ideation_reflection_rounds: 2
+  ideation_grounding_top_k: 5
+  ideation_archive_enabled: true
+  ideation_archive_recent_items: 4
+  ideation_use_benchmark_contract: true
+  ideation_finalize_require_grounding: true
+  refine_iterations: 3
+  target_grade: B
+  validator_require_strict_json: true
+  min_feasibility_for_b: 7.0
+  min_claim_clarity_for_b: 7.0
+  min_feasibility_for_a: 8.0
+  min_claim_clarity_for_a: 8.0
+  literature_summary_enabled: true
+  literature_summary_max_chars: 6000
+  literature_summary_retry_attempts: 3
+  judge_use_structured_summaries: true
+  judge_use_structured_debate_summary: true
+  judge_structured_debate_summary_chars: 420
+  judge_hypothesis_excerpt_chars: 900
+  judge_debate_excerpt_chars: 900
+  judge_signal_max_items: 4
+  judge_signal_max_chars: 320
+  judge_enable_adaptive_branching: true
+  judge_close_call_max_vote_margin: 1
+  judge_close_call_max_score_margin: 0.35
+  judge_clear_win_min_vote_margin: 2
+  judge_clear_win_min_score_margin: 0.75
+  judge_runoff_top_k: 2
+  critic_use_quality_report: true
+  critic_use_debate_history: true
+  cross_debate_compact_context: true
+  cross_debate_hypothesis_max_chars: 420
+  cross_debate_debate_max_chars: 420
+  cross_debate_raw_history_max_chars: 2000
+  critic_quality_report_max_chars: 1200
+  critic_debate_history_max_chars: 1400
+  critic_perspective_max_chars: 1000
+  diversity_resampling_max_attempts: 3
+  diversity_similarity_threshold: 0.72
+  diversity_avoidance_excerpt_chars: 220
+  save_hypothesis_stage_snapshots: true
+  snapshot_summary_only: true
+  hypothesis_stage_snapshot_max_files: 10
+  track_stage_metrics: true
+  grafting_clear_win_direct_adopt: false
+  refine_revalidate_in_batch: true
+  debate_use_structured_history: true
+  debate_step_retry_attempts: 1
+  debate_history_summary_max_chars: 1200
+  debate_compact_quality_context: true
+  debate_quality_context_max_chars: 900
+  debate_compact_rebuttal_context: true
+  debate_critique_max_chars: 900
+  debate_adaptive_second_round: true
+  debate_adaptive_max_finalists: 2
+  debate_adaptive_score_margin: 2.5
+  generator_aux_use_structured_context: true
+  generator_aux_enable_raw_fallback: true
+  generator_aux_context_max_chars: 2200
+  generator_aux_raw_context_max_chars: 6000
+  generator_aux_max_signals: 6
+  findings_memory_enabled: true
+  findings_memory_store_hypothesis_outcomes: true
+  findings_memory_use_hypothesis_context: true
+  findings_memory_hypothesis_max_items: 3
+  findings_memory_hypothesis_max_chars: 1200
+  findings_memory_max_entries: 300
+  evolution_validation_parse_failure_strategy: use_original
+  evolution_retry_on_use_original: true
+  validation_timeout: 180
+  refine_timeout: 120
+  debate_timeout: 300
+  critic_llm_timeout: 240
+  refine_llm_timeout: 180
+  generator_debate_llm_timeout: 240
+  evolve_llm_timeout: 240
+  evolution_validation_llm_timeout: 180
+  cross_debate_llm_timeout: 240
+  grafting_llm_timeout: 240
+  graft_evaluation_llm_timeout: 240
+
+github:
+  max_repos: 5
+  max_results_per_query: 10
+
+paper:
+  use_parallel_write: true
+  max_parallel_workers: 2
+  use_style_unify: true
+  pipeline_mode: multimodal_only
+  stage_impl: multimodal_v2
+  stage_v2_enabled: true
+  stage_v2_output_root: results/paper_multimodal_v2
+  # Minimal required governance surface for paper stage V2.
+  # These fields are consumed by the governance freeze bootstrap and must remain explicit.
+  # final_objective_status and recommended_next_action still come from runtime, not this config.
+  stage_v2_governance_policy:
+    round_budgets:
+      content_review_patch_loop_max_rounds: 2
+      page_budget_adjustment_loop_max_rounds: 2
+      light_content_review_after_page_budget_max_rounds: 1
+      review_blocked_patch_loop_max_rounds: 2
+    waive_policy:
+      allowed_rule_ids:
+        - methodology_figure_required
+        - appendix_artifact_required
+        - body_distinct_citation_count_minimum
+    core_artifact_labels:
+      required_main_text_artifact_classes:
+        - core_result_figure_or_table
+      preferred_main_text_artifact_classes:
+        - methodology_figure
+      preferred_appendix_artifact_classes:
+        - appendix_figure_or_table
+  multimodal_enabled: true
+  # legacy online route keys are preserved for reference only; paper stage now hard-cuts to multimodal_v2.
+  stage_v2_compile_backend: aaai_latex
+  stage_v2_compile_require_tex: true
+  # native | codex_skills
+  multimodal_route_mode: codex_skills
+  multimodal_output_root: results/paper_multimodal
+  multimodal_model_writeup: gpt-5.6-terra
+  multimodal_model_writeup_small: gpt-5.6-terra
+  multimodal_model_writeup_fallbacks:
+    - kimi-k2.6
+    - glm-5.2
+  multimodal_model_writeup_small_fallbacks:
+    - kimi-k2.6
+    - glm-5.2-ark
+  multimodal_model_vlm: gpt-5.6-terra
+  multimodal_model_vlm_fallbacks:
+    - glm-4.6v
+  multimodal_force_no_writing: false
+  multimodal_num_cite_rounds: 8
+  multimodal_writeup_reflections: 2
+  multimodal_page_limit: 7
+  multimodal_main_text_page_policy: exact
+  multimodal_main_text_page_target: 7
+  multimodal_codex_writer_session_reuse: true
+  # Optional machine-local skills. Add absolute paths in a private local override.
+  multimodal_codex_writer_extra_skill_paths: []
+  multimodal_timeout_seconds: 1800
+  multimodal_local_plot_timeout_seconds: 120
+  multimodal_reflection_stateless: true
+  multimodal_citation_local_first: true
+  # auto: skip external rounds only when the local pool is broad enough
+  # always: always attempt external citation expansion when rounds > 0
+  # never: disable external citation expansion without affecting PDF publish
+  multimodal_citation_external_policy: auto
+  multimodal_citation_local_skip_min_candidates: 10
+  # disabled | missing_only | missing_or_heuristic | all
+  multimodal_figure_description_mode: missing_or_heuristic
+  # Audit-only tolerance for appendix plotting gaps; does not hard-gate PDF publish.
+  multimodal_precomputed_figure_allow_appendix_gaps: true
+  multimodal_codex_route_script: scripts/multimodal_codex_paper_route.py
+  multimodal_codex_model: gpt-5.6-terra
+  multimodal_method_figure_image_model: gpt-image-2
+  multimodal_method_figure_image_size: 1536x1024
+  multimodal_method_figure_image_size_candidates:
+    - 1536x1024
+    - 1792x1024
+    - 1024x1024
+  multimodal_method_figure_image_response_format: url
+  multimodal_method_figure_reviewer_model: gpt-5.6-terra
+  multimodal_method_figure_reviewer_required: true
+  # Primary-reviewer transport attempts per image are independent from
+  # review-driven figure repairs. After primary exhaustion, each configured
+  # vision-capable fallback reviewer is attempted once.
+  multimodal_method_figure_vlm_retry_attempts: 3
+  # Large inline figure payloads need more than the generic 15s connection window.
+  multimodal_method_figure_vlm_connect_timeout_seconds: 60
+  multimodal_method_figure_vlm_read_timeout_seconds: 180
+  # The bounded review loop is 1 initial generation plus these repair rounds.
+  # A failed provider round consumes a round but does not create a logical candidate.
+  multimodal_method_figure_review_repair_attempts: 2
+  multimodal_managed_image_review_repair_attempts: 2
+  # Bound provider acceptance or a synchronous image response independently
+  # from the longer Codex runtime. Accepted async tasks keep the long poll budget.
+  multimodal_method_figure_image_request_timeout_seconds: 180
+  # Retry a POST only when no provider task id or response was obtained. This
+  # covers connection-establishment failures without duplicating accepted async jobs.
+  multimodal_method_figure_image_request_retry_attempts: 1
+  # API-configured managed figures fail closed or preserve an existing API raster;
+  # they must not silently downgrade to the deterministic local fallback.
+  multimodal_managed_image_allow_local_fallback: false
+  # After the bounded repair budget, loose mode may continue packaging with an
+  # explicit operational warning. The original VLM verdict and failed checks
+  # remain blocked provenance and the asset does not claim scientific support.
+  multimodal_visual_gate_approve_after_retry_exhaustion: true
+  # Independent from experiment.paper_gate_mode. Strict mode remains fail-closed;
+  # loose mode is an operational release policy, not a scientific approval.
+  multimodal_visual_gate_mode: loose
+  # Debug mode preserves the writer docker session after writer failures/timeouts.
+  multimodal_codex_debug_mode: false
+  multimodal_codex_timeout_seconds: 1800
+  # Fail explicitly if Docker cannot create and report the one-shot container.
+  multimodal_codex_startup_timeout_seconds: 90
+  # Check the configured Docker image before preparing a long Codex execution.
+  multimodal_codex_image_preflight_timeout_seconds: 15
+  multimodal_codex_dry_run: false
+  multimodal_codex_sandbox: workspace-write
+  multimodal_prompt_budget_chars:
+    main: 720000
+    section: 120000
+    reflection: 160000
+    citation: 120000

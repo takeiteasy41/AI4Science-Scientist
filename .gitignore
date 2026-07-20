@@ -1,0 +1,67 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secrets*.json
+/tools/test_llm_api.py
+
+# Python caches, environments, and test artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.pytest_tmp/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.venv/
+venv/
+
+# Local agent, editor, and document-tool state
+.agents/
+.codegraph/
+.codex/
+.miktex_appdata/
+.miktex_localappdata/
+.vscode/
+.writeup_verify/
+OpenHands/cache/
+
+# Runtime datasets, checkpoints, results, and scratch work
+ai4s_datasets/*
+!ai4s_datasets/README.md
+experiment_checkpoints/
+experiment_results/
+results/
+run_logs/
+tmp/
+tmp_stage_v2_harness/
+
+# Generated root artifacts and mutable run ledgers
+/*.pdf
+/resources/*.pdf
+/references/
+final_objective_summary.md
+findings_memory.json
+latest_debate_log.md
+literature_history.jsonl
+
+# Logs, local databases, and temporary files
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.bak
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

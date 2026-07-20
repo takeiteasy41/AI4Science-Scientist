@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Paper Stage V2 Codex Method Figure Output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "figure_id",
+    "title",
+    "alt_text",
+    "visual_summary",
+    "svg_content"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_stage_v2_codex_method_figure_output_v1"
+    },
+    "figure_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "alt_text": {
+      "type": "string"
+    },
+    "visual_summary": {
+      "type": "string"
+    },
+    "svg_content": {
+      "type": "string",
+      "minLength": 20
+    }
+  },
+  "additionalProperties": true
+}

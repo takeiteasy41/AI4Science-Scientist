@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ai4s/codex/executor_output_schema.json",
+  "title": "Codex Executor Output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage_name",
+    "artifact_scope_id",
+    "execution_status",
+    "summary",
+    "files_changed",
+    "commands_run",
+    "artifacts",
+    "metrics_observed",
+    "dataset_provenance",
+    "limitations",
+    "requires_repair",
+    "recommended_next_action",
+    "hypothesis_update_proposal"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "codex_executor_output_v1"
+    },
+    "stage_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_scope_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "failed",
+        "partial",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "metrics_json",
+        "dataset_manifest_json",
+        "run_manifest_json",
+        "report_md"
+      ],
+      "properties": {
+        "metrics_json": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_manifest_json": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_manifest_json": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report_md": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics_observed": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "dataset_provenance": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_repair": {
+      "type": "boolean"
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis_update_proposal": {
+      "type": "object",
+      "required": [
+        "status",
+        "proposed_text",
+        "change_summary",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "no_change",
+            "proposed"
+          ]
+        },
+        "proposed_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "change_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

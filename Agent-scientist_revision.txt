@@ -1,0 +1,297 @@
+﻿Agent Scientist 主图修改意见
+
+总体判断
+
+当前主图的五块结构和 A→B→C→D→E 故事基本成立，不需要推倒重画。主要需要修正各区域的正式术语、流程顺序和控制权归属，尤其要让读者看清：Agent 负责生成和执行，Host Supervisor 与确定性门禁负责决定能否推进。
+
+一、全图模块名称
+
+当前的 CogniScope、TriLens、Crucible、PhaseLab、EvidenceScribe 没有出现在 Methodology 或项目代码中，容易让审稿人误以为这是五个正式提出的新模块。
+
+建议把主标题改成：
+
+(A) Goal Routing & Literature Retrieval
+(B) Hypothesis Ideation
+(C) Critique, Selection & Evolution
+(D) Host-Supervised Experiment Validation
+(E) Evidence-Grounded Manuscript Synthesis
+
+如果希望保留现有品牌名，可以把品牌名放在括号中作为副标题，不要代替正式阶段名称。
+
+二、A 区：目标路由与文献检索
+
+1. 将 Research question / Keyword set / Sub-discipline label 改为 Typed routing context。
+
+建议在框内简写为：
+
+Normalized goal
+Top-level domain
+Task descriptor
+Language
+Capability pack
+
+2. 将 Diversified queries (Core, truncated, local, and full) 改为：
+
+Diversified keyword- and goal-based queries
+
+现有 Core、truncated、local、full 不是项目中的正式查询类型，不建议保留。
+
+3. 将 Hybrid score 明确写成：
+
+BM25 + TF-IDF weighted RRF
++ citation boost
+
+4. 将 Six-field tuple per paper 改为 Structured evidence record，并列出：
+
+Problem
+Method
+Innovation
+Limitations
+Performance
+Data requirements
+Research gap
+Related work
+
+5. 在 benchmark contract 旁增加状态标识：
+
+resolved / fallback / unresolved
+
+这样可以避免让读者误以为检索阶段总能得到已经确认的 benchmark。
+
+三、B 区：假设生成
+
+1. 当前 First-principle、Data-driven、Cross-domain 被画成三条假设主轨，但项目的正式三轨是：
+
+Anchor
+Orthogonal
+Wildcard
+
+请将三条主箭头改为上述名称。
+
+2. First-principles、data-driven、cross-domain 可以保留，但应放在小字中，标为 strategy cues，而不是三条正式轨道。
+
+3. 质量雷达图的 Testability 改为 Measurability。五个正式维度应为：
+
+Specificity
+Feasibility
+Novelty
+Measurability
+Claim clarity
+
+4. 将 Up to 3 rounds 改为 Bounded repair，避免把临时轮数配置写成方法定义。
+
+5. 在进入 Validated hypothesis pool 前，用一个简化门禁框表示：
+
+Task/benchmark alignment
+Novelty grounding
+Quality and diversity checks
+
+四、C 区：批判、选择与进化
+
+1. 将 Dual-round critique 改为 Dual-perspective critique，内部保留：
+
+Scientific critique
+Implementation critique
+
+这里表示两种评审视角，不表示固定执行两轮。
+
+2. 将 Cross-candidate comparison 改为 Cross-candidate debate。
+
+3. Hypothesis grafting 保留，但标明 optional / if complementary，避免让读者误以为每次都会生成 grafted hypothesis。
+
+4. Tournament arbitration 改为：
+
+Multi-judge voting
++ host-recomputed utility
+
+评价维度写为：
+
+Novelty
+Soundness
+Feasibility
+Impact
+
+将 Win-rate 改为 Winner votes 或 Vote count。
+
+5. Tournament winner 后增加一个步骤：
+
+Bounded evolution
++ evolution validation
+
+然后再输出 Final hypothesis。当前图直接从 tournament 输出 winner，漏掉了真实工作流中的假设进化和验证。
+
+五、D 区：宿主监督的实验验证
+
+1. 五个实验阶段建议编号并按一个方向排列：
+
+1. Basic validation
+2. Real-data validation
+3. Systematic tuning
+4. Research exploration
+5. Component ablation
+
+2. Stage 1 下方增加小字：
+
+Small real, traceable data
+
+不要只写 MVP，以免被理解为允许使用 synthetic/proxy 证据完成 Stage 1。
+
+3. 在 Execution agent 和 Host supervisor 之间增加：
+
+Waiting for task
+
+推荐画成：
+
+Executor finishes current unit
+→ Waiting for task
+→ Host gate
+→ Next stage or Repair
+
+4. Host supervisor 框内应重点体现：
+
+Implementation review
+Artifact/manifest validation
+Method & hypothesis faithfulness
+Phase FSM and validator readiness
+Host transition authorization
+
+5. 明确画出两个硬相位：
+
+Implementation review
+→ Stage transition
+
+Artifact validation 是 stage transition 的确定性输入，不要画成由执行 Agent 自己完成阶段推进。
+
+6. 将 Can exit current stage? 改为：
+
+Host-authorized stage transition?
+
+7. Next stage 箭头必须回到 Execution agent，形成每个阶段都经过 Host gate 的循环。
+
+六、D→E：论文入口
+
+当前 Pass paper-gate 直接从 Execution agent 指向论文阶段，容易让读者误以为实验执行 Agent 可以自行决定进入论文生成。
+
+应改为：
+
+Stage 5 passed
+→ Host-authorized completed packaging
+→ Strict paper-entry gate
+
+通过后进入 Frozen paper evidence package。
+
+失败后输出：
+
+Failure summary
++ follow-up plan
+
+七、E 区：证据约束的多模态论文生成
+
+建议按以下顺序重新排列：
+
+1. Governance & evidence freeze
+2. Artifact preparation & visual QA
+3. Planning & citation grounding
+4. Writing & content review
+5. Compile + page budget + render/PDF review
+6. Route audit + publish gate
+7. Canonical manuscript package
+
+具体修改：
+
+1. Paper evidence package 前增加 Governance & evidence freeze。
+
+2. Paper evidence package 中可以简写包含：
+
+Manifest
+Evidence registry
+Claim-evidence graph
+Formula inventory
+Hashes
+
+3. Figure render 改为：
+
+Artifact preparation
+→ Figure/table rendering
+→ Visual QA
+→ Approved asset freeze
+
+4. Writing input layer 中建议改成：
+
+Evidence packets
+Approved assets
+Citation candidates
+Venue profile
+
+5. Planner 后增加 Citation grounding / citation freeze，再进入 Writer。
+
+6. Content review 失败可以返回 Writer 做 bounded repair；通过后先进行 Canonical source promotion，再进入编译。
+
+7. 将 Markdown → PDF 改为：
+
+Promoted source
+→ venue LaTeX
+→ PDF
+
+8. Compiler 和 PDF review 之间增加：
+
+Page-budget adjustment
+Render capture
+
+9. Publish gate 前增加 Route audit。
+
+10. Publish gate 应显示三种终态：
+
+published
+publish blocked
+upstream rework required
+
+11. Canonical paper 建议改为 Canonical manuscript package，并用小字说明包含：
+
+Reviewed source
+Compiled PDF
+Approved assets
+Citations
+Evidence registry
+Gate ledger and hashes
+
+八、视觉与排版建议
+
+1. 保留当前 A 顶部、B/C 中部、D/E 底部的总体布局。
+
+2. 每个区域内部尽量保持单一阅读方向，建议统一从左向右；实线表示前向数据流，虚线只表示 repair 或 feedback。
+
+3. 增加一个简单图例，区分：
+
+Agent action
+Host decision
+Deterministic validator
+Frozen artifact
+
+4. 当前 Ayuthaya 字体偏手写风格，缩到论文双栏宽度后小字较难阅读。建议改用 Arial、Helvetica 或其他统一无衬线字体。
+
+5. 删除一部分装饰性图标和重复小字，优先保证正式术语、主箭头和门禁关系清楚。
+
+6. Pass、Repair、Block 不要只靠颜色区分，同时使用不同形状、线型或明确文字标签。
+
+7. 当前图中没有 V1/V2 标签，这一点应继续保持。最终公开方法统一使用 Paper Stage 或 Multimodal Manuscript Synthesis，不再使用版本后缀。
+
+九、建议采用的最终主流程
+
+User objective
+→ Typed domain context
+→ Multi-source literature and benchmark evidence
+→ Anchor / Orthogonal / Wildcard hypotheses
+→ Scientific + implementation critique
+→ Cross-candidate debate and optional grafting
+→ Multi-judge selection
+→ Bounded evolution and validation
+→ Five-stage experiment validation
+→ Host-authorized completed evidence package
+→ Governance and evidence freeze
+→ Artifact preparation and visual QA
+→ Planning and citation grounding
+→ Writing and content review
+→ Compile, page-budget and PDF review
+→ Route audit and publish gate
+→ Canonical manuscript package

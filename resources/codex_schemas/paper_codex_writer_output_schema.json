@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "route_name",
+    "status",
+    "summary",
+    "paper_output_path",
+    "notes_output_path",
+    "paper_markdown",
+    "improvement_notes_markdown",
+    "claim_policy",
+    "section_tasks",
+    "updated_files",
+    "evidence_sources_used",
+    "remaining_risks",
+    "paper_ready",
+    "revision_response"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_codex_writer_output_v2"
+    },
+    "route_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partial",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "paper_output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes_output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paper_markdown": {
+      "type": "string",
+      "minLength": 1
+    },
+    "improvement_notes_markdown": {
+      "type": "string"
+    },
+    "claim_policy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "section_id",
+          "policy",
+          "rationale",
+          "supporting_evidence_ids",
+          "counter_evidence_ids"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_id": {
+            "type": "string",
+            "enum": [
+              "abstract",
+              "introduction",
+              "related_work",
+              "methodology",
+              "experiments",
+              "conclusion"
+            ]
+          },
+          "policy": {
+            "type": "string",
+            "enum": [
+              "use",
+              "defer",
+              "exclude"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "supporting_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "counter_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "section_tasks": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section_id",
+          "goal",
+          "claim_ids",
+          "evidence_ids",
+          "citation_intent_ids",
+          "figure_ids",
+          "notes"
+        ],
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "enum": [
+              "abstract",
+              "introduction",
+              "related_work",
+              "methodology",
+              "experiments",
+              "conclusion"
+            ]
+          },
+          "goal": {
+            "type": "string"
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "citation_intent_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "figure_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "updated_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_sources_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "remaining_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "paper_ready": {
+      "type": "boolean"
+    },
+    "revision_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolved_issue_ids",
+        "remaining_issue_ids"
+      ],
+      "properties": {
+        "resolved_issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "remaining_issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

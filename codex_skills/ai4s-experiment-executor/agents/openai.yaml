@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI4S Experiment Executor"
+  short_description: "Host-scoped execution rules for AI4S validation."
+  default_prompt: "Use this skill to execute the active experiment-validation stage under host-owned truth and scoped writes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI4S Implementation Reviewer"
+  short_description: "Implementation-fit review rules for AI4S validation."
+  default_prompt: "Use this skill to review the active experiment-validation stage from host-provided evidence only."

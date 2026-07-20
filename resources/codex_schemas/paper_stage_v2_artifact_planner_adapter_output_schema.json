@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "paper_stage_impl",
+    "adapter_seam",
+    "adapter_scope",
+    "adapter_execution_mode",
+    "decision_owner",
+    "compatibility_status",
+    "adapter_input_sha256",
+    "planning_policy",
+    "planning_units"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_stage_v2_artifact_planner_adapter_output_v1"
+    },
+    "paper_stage_impl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_seam": {
+      "type": "string",
+      "const": "artifact_preparation_internal_planner_adapter"
+    },
+    "adapter_scope": {
+      "type": "string",
+      "const": "planning_decisions_only"
+    },
+    "adapter_execution_mode": {
+      "type": "string",
+      "const": "codex_skill_adapter_output"
+    },
+    "decision_owner": {
+      "type": "string",
+      "const": "artifact_preparation_planner_adapter"
+    },
+    "compatibility_status": {
+      "type": "string"
+    },
+    "adapter_input_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planning_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "must_keep_main_text",
+        "appendix_allowed",
+        "drop_allowed"
+      ],
+      "properties": {
+        "must_keep_main_text": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "appendix_allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drop_allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "planning_units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_unit_id",
+          "unit_kind",
+          "target_section",
+          "claim_refs",
+          "evidence_refs",
+          "required_copied_artifacts",
+          "plotting_instructions",
+          "placement_policy",
+          "planner_decisions"
+        ],
+        "properties": {
+          "artifact_unit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_kind": {
+            "type": "string",
+            "enum": [
+              "figure",
+              "planned_figure",
+              "table",
+              "text"
+            ]
+          },
+          "target_section": {
+            "type": "string"
+          },
+          "claim_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_copied_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "plotting_instructions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "figure_family",
+              "supported_visual_form_policies",
+              "registry_filter"
+            ],
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "figure_family": {
+                "type": "string"
+              },
+              "supported_visual_form_policies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "registry_filter": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "evidence_types"
+                ],
+                "properties": {
+                  "evidence_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "placement_policy": {
+            "description": "Authoritative planner-owned main-vs-appendix placement policy for this unit.",
+            "type": "string",
+            "enum": [
+              "must_keep_main_text",
+              "appendix_allowed",
+              "drop_allowed"
+            ]
+          },
+          "planner_decisions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema_version",
+              "artifact_choice",
+              "main_vs_appendix_placement",
+              "visual_form_policy",
+              "table_column_policy",
+              "table_columns",
+              "label_compression_policy",
+              "revision_hint_policy"
+            ],
+            "properties": {
+              "schema_version": {
+                "type": "string",
+                "const": "artifact_planner_decisions_v1"
+              },
+              "artifact_choice": {
+                "description": "Fixed-code derived echo of the enclosing planning unit's unit_kind. The planner must not reinterpret planned_figure as figure or otherwise choose a different artifact type here.",
+                "type": "string",
+                "enum": [
+                  "figure",
+                  "planned_figure",
+                  "table",
+                  "text"
+                ]
+              },
+              "main_vs_appendix_placement": {
+                "description": "Fixed-code derived compatibility mirror of the enclosing planning unit's placement_policy. It must use the exact same canonical policy value.",
+                "type": "string",
+                "enum": [
+                  "must_keep_main_text",
+                  "appendix_allowed",
+                  "drop_allowed"
+                ]
+              },
+              "visual_form_policy": {
+                "type": "string",
+                "enum": [
+                  "paired_bar_delta",
+                  "horizontal_bar_delta",
+                  "grouped_bar",
+                  "line_trend",
+                  "table_only",
+                  "text_only",
+                  "no_plot",
+                  "not_applicable_for_table",
+                  "not_applicable_for_text"
+                ]
+              },
+              "table_column_policy": {
+                "type": "string",
+                "enum": [
+                  "planner_selects_columns_from_evidence_payload",
+                  "compact_metric_comparison_columns",
+                  "full_metric_comparison_columns",
+                  "appendix_reproducibility_columns",
+                  "not_applicable_for_figure",
+                  "not_applicable_for_text"
+                ]
+              },
+              "table_columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "label_compression_policy": {
+                "type": "string",
+                "enum": [
+                  "planner_controls_human_readable_labels",
+                  "compact_human_readable_labels",
+                  "preserve_evidence_metric_names"
+                ]
+              },
+              "revision_hint_policy": {
+                "type": "string",
+                "const": "planner_records_revision_hints_for_review_retry"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

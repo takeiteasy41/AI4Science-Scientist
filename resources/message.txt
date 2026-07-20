@@ -1,0 +1,30 @@
+DeepScientist：
+https://arxiv.org/abs/2509.26603
+
+创世纪计划：
+https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/
+
+deepmind co-scientist：
+https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/
+
+agent的自我博弈的部分可以参考deepmind的co-scientst，自动化科研实验室
+
+AutoLab/
+├── .env                    # 存放 API_KEY
+├── requirements.txt        # 依赖库
+├── main.py                 # 主程序入口
+├── config.py               # 配置加载模块
+├── core/
+│   ├── __init__.py
+│   ├── llm.py              # 封装智谱GLM-4.7的调用接口
+│   └── memory.py           # 简单的记忆/日志模块（模拟Findings Memory）
+├── agents/
+│   ├── __init__.py
+│   ├── base.py             # Agent基类
+│   ├── generator.py        # 提出假设 (Co-scientist Generator)
+│   ├── critic.py           # 扮演反方/评审 (Co-scientist Skeptic)
+│   ├── judge.py            # 裁判/排名 (Co-scientist Ranking)
+│   └── coder.py            # 代码/实验生成 (DeepScientist Execution)
+└── workflows/
+    ├── __init__.py
+    └── discovery_loop.py   # 编排整个科研流程

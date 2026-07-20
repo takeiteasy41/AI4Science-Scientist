@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "route_name",
+    "status",
+    "summary",
+    "review_verdict",
+    "review_verdict_output_path",
+    "review_issue_packet_output_path",
+    "issues",
+    "blocking_issue_ids",
+    "inspected_artifacts",
+    "remaining_risks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "paper_codex_reviewer_output_v1"
+    },
+    "route_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partial",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "review_verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "revise"
+      ]
+    },
+    "review_verdict_output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_issue_packet_output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issue_id",
+          "status",
+          "severity",
+          "category",
+          "title",
+          "detail",
+          "required_action",
+          "section_id",
+          "sentence_ids",
+          "page_numbers",
+          "claim_ids",
+          "evidence_ids",
+          "figure_ids",
+          "citation_ids",
+          "verification_result"
+        ],
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "fixed",
+              "partially_fixed",
+              "stale"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "unsupported_claim",
+              "overstrong_claim",
+              "evidence_underuse",
+              "figure_text_mismatch",
+              "citation_gap",
+              "citation_misfit",
+              "layout",
+              "appendix_organization",
+              "schema_sync"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_action": {
+            "type": "string",
+            "enum": [
+              "downgrade_claim",
+              "add_support",
+              "remove_sentence",
+              "fix_figure_reference",
+              "mark_citation_gap",
+              "layout_patch"
+            ]
+          },
+          "section_id": {
+            "type": "string"
+          },
+          "sentence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "page_numbers": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "figure_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "verification_result": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "pass",
+              "fail"
+            ]
+          }
+        }
+      }
+    },
+    "blocking_issue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inspected_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "remaining_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

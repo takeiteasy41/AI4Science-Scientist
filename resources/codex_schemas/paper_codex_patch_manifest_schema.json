@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "route_name",
+    "patch_manifest_path",
+    "patch_round_index",
+    "iteration_id",
+    "execution_state",
+    "patch_intent",
+    "trigger_source",
+    "review_verdict",
+    "review_verdict_path",
+    "review_issue_packet_path",
+    "trigger_issue_ids",
+    "blocking_issue_ids",
+    "trigger_issue_count",
+    "before_hashes",
+    "after_hashes",
+    "support_maps_regenerated",
+    "writer_status",
+    "render_status",
+    "reviewer_status",
+    "status_reason"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "paper_codex_patch_manifest_v1"
+    },
+    "route_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patch_manifest_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patch_round_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "iteration_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "applied",
+        "failed"
+      ]
+    },
+    "patch_intent": {
+      "type": "string",
+      "enum": [
+        "targeted_writer_patch"
+      ]
+    },
+    "trigger_source": {
+      "type": "string",
+      "enum": [
+        "review_blocked"
+      ]
+    },
+    "review_verdict": {
+      "type": "string"
+    },
+    "review_verdict_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_issue_packet_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger_issue_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blocking_issue_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "trigger_issue_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "before_hashes": {
+      "type": "object"
+    },
+    "after_hashes": {
+      "type": "object"
+    },
+    "support_maps_regenerated": {
+      "type": "boolean"
+    },
+    "writer_status": {
+      "type": "object"
+    },
+    "render_status": {
+      "type": "object"
+    },
+    "reviewer_status": {
+      "type": "object"
+    },
+    "status_reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
